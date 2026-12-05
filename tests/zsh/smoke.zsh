@@ -137,9 +137,8 @@ done
 # 6. The prompt.
 #
 group "prompt"
-out=$(isolated "source $PLUGINS/prompt/prompt.plugin.zsh; print -rn -- \${(V)PROMPT}")
-eq "PROMPT is the two-line Pure-like string" \
-   '\n%F{blue}%~%f\n%(?.%F{magenta}❯.%F{red}❯)%f ' "$out"
+out=$(isolated "source $PLUGINS/prompt/prompt.plugin.zsh; HOST=atlas-ce81f1f3f3d5.example; print -rn -P -- \"\$PROMPT\"")
+has "prompt identifies the user and full short hostname" "$USERNAME@atlas-ce81f1f3f3d5" "$out"
 
 out=$(isolated "source $PLUGINS/prompt/prompt.plugin.zsh; cd /tmp; true; print -rn -P -- \"\$PROMPT\"" | cat -v)
 has "success prompt renders in magenta" '^[[35m' "$out"

@@ -5,7 +5,7 @@ install; the plugins are the feature boundaries inside it.
 
 | Feature | Zsh | Fish | Purpose |
 |---|---|---|---|
-| prompt | `zsh/plugins/prompt` | `functions/fish_prompt.fish` | Minimal two-line Pure-like prompt |
+| prompt | `zsh/plugins/prompt` | `functions/fish_prompt.fish` | User, host, directory and status chevron |
 | git-alias | `zsh/plugins/git-alias` | `conf.d/git-alias.fish`, `functions/{gb!,gbd!,gcm,gcm!,gup,gupf}.fish` | The short git and `gh` commands, the two pickers, and the three that announce |
 | kubectl | `zsh/plugins/kubectl` | `conf.d/kubectl.fish` | `k`, `kube` and `kes` |
 | coreutils | `zsh/plugins/coreutils` | `conf.d/coreutils.fish`, `functions/{diff,gls,grep}.fish` | Colour for `ls`, `gls`, `grep` and `diff` on a terminal, and `ll` |
