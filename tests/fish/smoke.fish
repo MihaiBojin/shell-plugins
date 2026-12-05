@@ -119,6 +119,8 @@ has "the installed fish_prompt is ours, not Fish's default" "Pure-like" "$out"
 # 3. The prompt.
 #
 group "prompt"
+set out ($isolated --command 'set USER tester; function prompt_hostname; echo atlas-ce81f1f3f3d5; end; fish_prompt' 2>/dev/null | string collect)
+has "prompt identifies the user and full short hostname" "tester@atlas-ce81f1f3f3d5 " "$out"
 set out ($isolated --command 'cd $HOME; true; fish_prompt' 2>/dev/null | cat -v | string collect)
 has "success prompt is magenta" '^[[35m' "$out"
 has "success prompt shows the directory in blue" '^[[34m~' "$out"
